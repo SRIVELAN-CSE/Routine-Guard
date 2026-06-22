@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4">
+  <div class="hero-panel p-4 mb-4">
+    <div class="rg-live-chip mb-3"><span class="rg-pulse"></span><span>Admin command center online</span></div>
+    <h2 class="fw-bold mb-2">Admin Dashboard</h2>
+    <p class="mb-0">A control room view with live-style actions for users, alerts, location logs, and pending safety checks.</p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="card stat-card p-3"><div class="stat-label">Users</div><div class="stat-value" th:text="${stats.totalUsers}">0</div></div></div>
+    <div class="col-md-2"><div class="card stat-card p-3"><div class="stat-label">Routines</div><div class="stat-value" th:text="${stats.totalRoutines}">0</div></div></div>
+    <div class="col-md-2"><div class="card stat-card p-3"><div class="stat-label">Alerts</div><div class="stat-value" th:text="${stats.totalAlerts}">0</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">High Risk Users</div><div class="stat-value" th:text="${stats.highRiskUsers}">0</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Pending Checks</div><div class="stat-value" th:text="${stats.pendingSafetyChecks}">0</div></div></div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="card card-soft p-3 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="rg-section-title mb-0">Recent Location Logs</h5>
+          <button type="button" class="btn btn-sm btn-outline-primary" data-live-toast="Refreshing recent location logs">Refresh</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>User</th><th>Location</th><th>Time</th><th>Movement</th></tr></thead>
+            <tbody>
+            <tr th:each="log : ${stats.recentLocationLogs}">
+              <td th:text="${log.user.fullName}">User</td>
+              <td th:text="${log.locationName}">Location</td>
+              <td th:text="${log.logTime}">Time</td>
+              <td th:text="${log.movementStatus}">Status</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card card-soft p-3 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="rg-section-title mb-0">Pending Safety Checks</h5>
+          <a th:href="@{/safety-checks}" class="btn btn-sm btn-outline-primary">Open queue</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>User</th><th>Risk</th><th>Reason</th><th>Status</th></tr></thead>
+            <tbody>
+            <tr th:each="check : ${stats.pendingSafetyCheckList}">
+              <td th:text="${check.user.fullName}">User</td>
+              <td th:text="${check.riskScore}">0</td>
+              <td th:text="${check.riskReason}">Reason</td>
+              <td th:text="${check.responseStatus}">Status</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-neo p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="rg-section-title mb-0">All Users</h5>
+      <span class="badge text-bg-dark">Live roster</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th></tr></thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+          <td th:text="${user.fullName}">Name</td>
+          <td th:text="${user.email}">Email</td>
+          <td th:text="${user.phone}">Phone</td>
+          <td th:text="${user.homeAddress}">Address</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

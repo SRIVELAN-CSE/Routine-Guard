@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Add Trusted Contact | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4" style="max-width: 900px;">
+  <div class="panel-neo p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="rg-section-title mb-0">Add Trusted Contact</h2>
+      <span class="badge text-bg-success">Safety network</span>
+    </div>
+    <form th:action="@{/contacts}" th:object="${trustedContactDto}" method="post" class="row g-3">
+      <input type="hidden" th:field="*{userId}">
+      <div class="col-md-6"><label class="form-label">Name</label><input type="text" class="form-control" th:field="*{name}"></div>
+      <div class="col-md-6"><label class="form-label">Relation</label><input type="text" class="form-control" th:field="*{relation}"></div>
+      <div class="col-md-6"><label class="form-label">Phone</label><input type="text" class="form-control" th:field="*{phone}"></div>
+      <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" th:field="*{email}"></div>
+      <div class="col-12"><button type="submit" class="btn btn-primary" data-live-toast="Trusted contact saved">Save Contact</button></div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User Dashboard | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4">
+  <div class="hero-panel p-4 mb-4">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <div class="rg-live-chip mb-3"><span class="rg-pulse"></span><span>Live personal safety console</span></div>
+        <h2 class="fw-bold mb-2">Welcome, <span th:text="${user.fullName}">User</span></h2>
+        <p class="mb-0">RoutineGuard is watching for location drift, missed checks, and silent movement changes in a live dashboard layout.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a th:href="@{/profile}" class="btn btn-light me-2">Edit Profile</a>
+        <a th:href="@{/locations/new}" class="btn btn-outline-light" data-live-toast="Opening live location entry">Add Location</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Trusted Contacts</div><div class="stat-value" th:text="${#lists.size(trustedContacts)}">0</div><div class="small text-muted">People ready to receive escalation</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Routines</div><div class="stat-value" th:text="${#lists.size(routines)}">0</div><div class="small text-muted">Known anchors and timing windows</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Location Logs</div><div class="stat-value" th:text="${#lists.size(locationLogs)}">0</div><div class="small text-muted">Newest telemetry from manual entries</div></div></div>
+    <div class="col-md-3"><div class="card stat-card p-3"><div class="stat-label">Alerts</div><div class="stat-value" th:text="${#lists.size(alerts)}">0</div><div class="small text-muted">Open or emergency signals</div></div></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="card card-soft p-3 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="rg-section-title mb-0">Recent Location Logs</h5>
+          <a th:href="@{/locations/history}" class="btn btn-sm btn-outline-primary">Open history</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>Location</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody>
+            <tr th:each="log : ${locationLogs}">
+              <td th:text="${log.locationName}">Location</td>
+              <td th:text="${log.logTime}">Time</td>
+              <td th:text="${log.movementStatus}">Status</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card card-soft p-3 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="rg-section-title mb-0">Safety Check Queue</h5>
+          <a th:href="@{/safety-checks}" class="btn btn-sm btn-outline-primary">Review checks</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead><tr><th>Risk</th><th>Reason</th><th>Status</th></tr></thead>
+            <tbody>
+            <tr th:each="check : ${safetyChecks}">
+              <td th:text="${check.riskScore}">0</td>
+              <td th:text="${check.riskReason}">Reason</td>
+              <td th:text="${check.responseStatus}">Status</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-8">
+      <div class="panel-neo p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="rg-section-title mb-0">Quick actions</h5>
+          <span class="badge text-bg-success">Interactive</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4"><a th:href="@{/routines/new}" class="btn btn-dark w-100 py-3" data-live-toast="Opening routine composer"><i class="bi bi-calendar-plus me-2"></i>Add routine</a></div>
+          <div class="col-md-4"><a th:href="@{/contacts/new}" class="btn btn-outline-dark w-100 py-3" data-live-toast="Opening trusted contact form"><i class="bi bi-people me-2"></i>Add contact</a></div>
+          <div class="col-md-4"><a th:href="@{/alerts}" class="btn btn-outline-danger w-100 py-3" data-live-toast="Showing active alerts"><i class="bi bi-exclamation-triangle me-2"></i>View alerts</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="rg-sidebar-card h-100">
+        <div class="small text-uppercase opacity-75 mb-2">Live signal</div>
+        <div class="display-6 fw-bold mb-2" th:text="${#lists.size(alerts) > 0 ? 'Active' : 'Stable'}">Stable</div>
+        <p class="mb-3">Risk shifts as locations and check-ins update. Manual logs keep the demo alive.</p>
+        <div class="d-grid gap-2">
+          <a th:href="@{/locations/new}" class="btn btn-light" data-live-toast="Launching live location input">Log a location</a>
+          <a th:href="@{/safety-checks}" class="btn btn-outline-light" data-live-toast="Reviewing safety queue">Safety queue</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

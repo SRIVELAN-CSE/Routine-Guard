@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4" style="max-width: 900px;">
+  <div class="panel-neo p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="rg-section-title mb-0">Update Profile</h2>
+      <span class="badge text-bg-dark">Live identity</span>
+    </div>
+    <form th:action="@{/profile}" th:object="${userRegistrationDto}" method="post" class="row g-3">
+      <div class="col-md-6"><label class="form-label">Full Name</label><input type="text" class="form-control" th:field="*{fullName}"></div>
+      <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" th:field="*{email}"></div>
+      <div class="col-md-6"><label class="form-label">Phone</label><input type="text" class="form-control" th:field="*{phone}"></div>
+      <div class="col-md-6"><label class="form-label">New Password</label><input type="password" class="form-control" th:field="*{password}" placeholder="Leave blank to keep current password"></div>
+      <div class="col-12"><label class="form-label">Home Address</label><textarea class="form-control" rows="3" th:field="*{homeAddress}"></textarea></div>
+      <div class="col-12"><button type="submit" class="btn btn-primary" data-live-toast="Profile saved">Save Changes</button></div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

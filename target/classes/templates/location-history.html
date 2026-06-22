@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Location History | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="rg-section-title mb-0">Location History</h2>
+      <p class="text-muted mb-0">Manual check-ins appear as a live stream below.</p>
+    </div>
+    <a th:href="@{/locations/new}" class="btn btn-primary" data-live-toast="Launching location capture">Add Current Location</a>
+  </div>
+  <div class="panel-neo p-3">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>Location</th><th>Latitude</th><th>Longitude</th><th>Time</th><th>Movement</th></tr></thead>
+        <tbody>
+        <tr th:each="log : ${locationLogs}">
+          <td th:text="${log.locationName}">Location</td>
+          <td th:text="${log.latitude}">Lat</td>
+          <td th:text="${log.longitude}">Lng</td>
+          <td th:text="${log.logTime}">Time</td>
+          <td th:text="${log.movementStatus}">Status</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

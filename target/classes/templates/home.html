@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('RoutineGuard Home')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4">
+  <div class="hero-panel p-5 mb-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="rg-live-chip mb-3"><span class="rg-pulse"></span><span>Monitoring routine drift in real time</span></div>
+        <h1 class="display-5 fw-bold mb-3">RoutineGuard</h1>
+        <p class="lead mb-4">A more alive safety monitor that learns patterns, surfaces deviations, and keeps trusted people in the loop with a tactile dashboard feel.</p>
+        <div class="rg-quick-actions">
+          <a th:href="@{/register}" class="btn btn-light btn-lg">Create User Account</a>
+          <a th:href="@{/login}" class="btn btn-outline-light btn-lg">Login</a>
+          <a th:href="@{/admin/dashboard}" class="btn btn-outline-light btn-lg">Admin View</a>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="rg-sidebar-card">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <div class="small text-uppercase opacity-75">Live status</div>
+              <h5 class="mb-0">Routine stream</h5>
+            </div>
+            <span class="badge rounded-pill text-bg-success">Online</span>
+          </div>
+          <div class="rg-timeline">
+            <div class="rg-timeline-item">
+              <span class="rg-dot"></span>
+              <div><strong>Risk scoring</strong><div class="small opacity-75">Turns location drift into a number you can act on.</div></div>
+              <span class="badge text-bg-dark">Live</span>
+            </div>
+            <div class="rg-timeline-item">
+              <span class="rg-dot"></span>
+              <div><strong>Safety checks</strong><div class="small opacity-75">Ask “Are you safe?” before alert escalation.</div></div>
+              <span class="badge text-bg-dark">Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+The following files have been resolved:
+   org.springframework.boot:spring-boot-starter-web:jar:4.1.0:compile -- module spring.boot.starter.web [auto]
+   org.springframework.boot:spring-boot-starter-thymeleaf:jar:4.1.0:compile -- module spring.boot.starter.thymeleaf [auto]
+   org.springframework.boot:spring-boot-starter-data-jpa:jar:4.1.0:compile -- module spring.boot.starter.data.jpa [auto]
+   org.springframework.boot:spring-boot-starter-validation:jar:4.1.0:compile -- module spring.boot.starter.validation [auto]
+   com.mysql:mysql-connector-j:jar:9.7.0:runtime -- module mysql.connector.j (auto)
+   org.springframework.boot:spring-boot-starter-test:jar:4.1.0:test -- module spring.boot.starter.test [auto]
+

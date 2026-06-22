@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Alerts | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="rg-section-title mb-0">Alerts</h2>
+      <p class="text-muted mb-0">Escalations and active responses appear here.</p>
+    </div>
+    <a th:href="@{/dashboard}" class="btn btn-outline-primary" data-live-toast="Returning to dashboard">Back to Dashboard</a>
+  </div>
+  <div class="panel-neo p-3">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>Location</th><th>Risk</th><th>Reason</th><th>Time</th><th>Status</th><th>Type</th></tr></thead>
+        <tbody>
+        <tr th:each="alert : ${alerts}">
+          <td th:text="${alert.lastKnownLocation}">Location</td>
+          <td th:text="${alert.riskScore}">0</td>
+          <td th:text="${alert.riskReason}">Reason</td>
+          <td th:text="${alert.alertTime}">Time</td>
+          <td th:text="${alert.alertStatus}">Status</td>
+          <td th:text="${alert.alertType}">Type</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

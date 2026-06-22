@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4" style="max-width: 700px;">
+  <div class="panel-neo p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="rg-section-title mb-0">Login</h2>
+      <span class="badge text-bg-dark">Secure entry</span>
+    </div>
+    <p class="text-muted">Use a user email or the seeded admin account: admin / admin123.</p>
+    <div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+    <form th:action="@{/login}" th:object="${loginDto}" method="post" class="row g-3">
+      <div class="col-12">
+        <label class="form-label">Email or Username</label>
+        <input type="text" class="form-control" th:field="*{usernameOrEmail}">
+      </div>
+      <div class="col-12">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" th:field="*{password}">
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-dark" data-live-toast="Attempting sign in">Login</button>
+        <a th:href="@{/register}" class="btn btn-link">Create user account</a>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>

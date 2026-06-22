@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Routine Form | RoutineGuard')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div class="container py-4" style="max-width: 900px;">
+  <div class="panel-neo p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="rg-section-title mb-0" th:text="${routineId != null ? 'Edit Routine' : 'Add Routine'}">Add Routine</h2>
+      <span class="badge text-bg-dark">Routine blueprint</span>
+    </div>
+    <form th:action="${routineId != null} ? @{/routines/{id}(id=${routineId})} : @{/routines}" th:object="${routineDto}" method="post" class="row g-3">
+      <div class="col-md-6"><label class="form-label">Routine Name</label><input type="text" class="form-control" th:field="*{routineName}"></div>
+      <div class="col-md-6"><label class="form-label">Expected Place</label><input type="text" class="form-control" th:field="*{expectedPlace}"></div>
+      <div class="col-md-4"><label class="form-label">Arrival Time</label><input type="time" class="form-control" th:field="*{expectedArrivalTime}"></div>
+      <div class="col-md-4"><label class="form-label">Departure Time</label><input type="time" class="form-control" th:field="*{departureTime}"></div>
+      <div class="col-md-4"><label class="form-label">Allowed Delay (minutes)</label><input type="number" class="form-control" th:field="*{allowedDelayMinutes}"></div>
+      <div class="col-12"><button type="submit" class="btn btn-primary" data-live-toast="Routine saved">Save Routine</button> <a th:href="@{/routines}" class="btn btn-link">Back to list</a></div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
